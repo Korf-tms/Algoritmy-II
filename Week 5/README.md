@@ -1,7 +1,5 @@
-## Hornerovo schéma a kombinace
+## Koza, Vlk a zelí na výletě
 
-Ilustrace Hornerova schématu a případných problému s polynomy.
-
-Kombinace umíme generovat dvěmi způsoby.
-Jednou ze znalostí z diskrétní matematiky, implementovaná funkce je jen jiný zápis programu z přednášky DIM.
-Druhá implementace je ze znalosti STL, konkrétně `std::next_permutation`, kterou aplikujeme na masku realizující výběry.
+Komplikované řešení jednoduché úlohy jako demonstrace řešení problému pomocí průchodu stavového prostoru.
+Nejvíce záleží na vhodné volbě reprezentace stavu, schéma pro řešení už je standardní průchod do šířky stavovým prostorem.
+Je k rozmyšlení, jak rozumně implementovat množinu navštívených stavů.
