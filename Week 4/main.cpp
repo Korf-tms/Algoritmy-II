@@ -5,9 +5,11 @@
 
 using std::vector;
 
+// NOTE: no checking if T has operator<
+template <typename T>
 class Heap{
     private:
-    vector<int> data;
+    vector<T> data;
     
     size_t parent(size_t index) const {
         if(index == 0){return 0;} // note that heap root has no parent
@@ -40,17 +42,17 @@ class Heap{
     public:
     Heap() = default;
 
-    Heap(const vector<int>& input){
+    Heap(const vector<T>& input){
         data = input;
         makeHeap();
     }
 
-    Heap(vector<int>&& input){
+    Heap(vector<T>&& input){
         data = std::move(input);
         makeHeap();
     }
 
-    void insert(const int value){
+    void insert(const T value){
         size_t currentIndex = data.size();
         data.push_back(value);
         size_t parentIndex = parent(currentIndex);
@@ -63,11 +65,11 @@ class Heap{
         }
     }
 
-    int getMax(){
+    T getMax(){
         if( data.empty() ){
             throw std::out_of_range("Trying to extract item from empty heap");
         }
-        int maxValue = data[0];
+        T maxValue = data[0];
 
         data[0] = data.back();
         data.pop_back();
@@ -89,12 +91,16 @@ class Heap{
         data.clear();
     }
 
+    bool empty() const {
+        return data.empty();
+    }
+
 };
 
 
-void test(){
+void testConstructions(){
     vector<int> data = {10, 11, 1, 2, 3, 100, 200};
-    Heap heap;
+    Heap<int> heap;
     for(const int item : data){
         heap.insert(item);
     }
@@ -105,8 +111,29 @@ void test(){
 
 }
 
+void testHeapAsPriorityQueue(){
+    struct Task{
+        double priority;
+        std::string name;
+
+        bool operator>(const Task& other) const {
+            return priority > other.priority;
+        }
+    };
+
+    Heap<Task> taskPQ;
+    taskPQ.insert({1.0, "Task A"});
+    taskPQ.insert({3.0, "Task C"});
+    taskPQ.insert({2.0, "Task B"});
+    while( not taskPQ.empty() ){
+        Task t = taskPQ.getMax();
+        std::cout << "Current task: " << t.name << " with priority: " << t.priority << "\n";
+    }
+}
+
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]){
-    test();
+    testConstructions();
+    testHeapAsPriorityQueue();
     return 0;
 }
