@@ -1,3 +1,4 @@
+.vscode/*
 *.log
 *.aux
 a.out
