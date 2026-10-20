@@ -1,5 +1,6 @@
-## Koza, Vlk a zelí na výletě
+## Hašovací tabulky
 
-Bruteforce řešení procházením do šiřky.
-Na dvou různých implementacích je možno vidět, že velmi záleží na vhodné reprezentaci stavu.
-Výpisy jsou v obráceném pořadí, ale úloha je symetrická.
+Jednoduché tabulky pro vyzkoušení a rozmyšlení konceptu.
+Hlavní věc k promyšlení je způsob řešení kolizí, ten pak nutně zadává povahu implementace.
+Neméně důležité je mít k dispozici vhodné hašovací funkce.
+Tenhle problém budeme ignorovat, respektive delegovat na `std::hash`.
